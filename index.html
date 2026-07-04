@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የዕለት ተዕለት የንግድ መዝገቢያ ፖርታል</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #16a085;
+            --success-color: #27ae60;
+            --danger-color: #c0392b;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #eef2f3;
+            color: var(--dark-text);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            display: flex;
+            flex: 1;
+            max-width: 1400px;
+            width: 100%;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .form-section {
+            flex: 1;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .data-section {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .card.sales { border-top-color: var(--secondary-color); }
+        .card.expenses { border-top-color: var(--danger-color); }
+        .card.profit { border-top-color: var(--success-color); }
+
+        .card h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .card .amount {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #117a65;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .type-sales {
+            color: var(--success-color);
+            font-weight: bold;
+        }
+
+        .type-expenses {
+            color: var(--danger-color);
+            font-weight: bold;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+            }
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>የዕለት ተዕለት የንግድ መዝገቢያ ፖርታል</h1>
+    </header>
+
+    <div class="container">
+        <div class="form-section">
+            <h2>አዲስ መዝገብ ያስገቡ</h2>
+            <form id="ledgerForm">
+                <div class="form-group">
+                    <label for="date">ቀን</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="type">የመዝገብ አይነት</label>
+                    <select id="type" required>
+                        <option value="sales">ሽያጭ (Income)</option>
+                        <option value="expenses">ወጪ (Expense)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="description">የምክንያት ዝርዝር</label>
+                    <input type="text" id="description" placeholder="ለምሳሌ፡ የዕቃ ሽያጭ፣ የቤት ኪራይ..." required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">የገንዘብ መጠን (ETB)</label>
+                    <input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00" required>
+                </div>
+                <button type="submit">ይመዝግቡ</button>
+            </form>
+        </div>
+
+        <div class="data-section">
+            <div class="cards-container">
+                <div class="card sales">
+                    <h3>ጠቅላላ ሽያጭ</h3>
+                    <div class="amount" id="totalSales">0.00 ብር</div>
+                </div>
+                <div class="card expenses">
+                    <h3>ጠቅላላ ወጪ</h3>
+                    <div class="amount" id="totalExpenses">0.00 ብር</div>
+                </div>
+                <div class="card profit">
+                    <h3>የተጣራ ትርፍ</h3>
+                    <div class="amount" id="netProfit">0.00 ብር</div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h2>የመዝገቦች ዝርዝር</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ቀን</th>
+                            <th>አይነት</th>
+                            <th>ምክንያት</th>
+                            <th>የገንዘብ መጠን</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ledgerBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('date').valueAsDate = new Date();
+
+        let totalSalesAmount = 0;
+        let totalExpensesAmount = 0;
+
+        document.getElementById('ledgerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const date = document.getElementById('date').value;
+            const type = document.getElementById('type').value;
+            const description = document.getElementById('description').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+
+            const tbody = document.getElementById('ledgerBody');
+            const row = document.createElement('tr');
+
+            const typeText = type === 'sales' ? 'ሽያጭ' : 'ወጪ';
+            const typeClass = type === 'sales' ? 'type-sales' : 'type-expenses';
+
+            row.innerHTML = `
+                <td>${date}</td>
+                <td class="${typeClass}">${typeText}</td>
+                <td>${description}</td>
+                <td>${amount.toFixed(2)} ብር</td>
+            `;
+            tbody.appendChild(row);
+
+            if (type === 'sales') {
+                totalSalesAmount += amount;
+            } else {
+                totalExpensesAmount += amount;
+            }
+
+            const netProfitAmount = totalSalesAmount - totalExpensesAmount;
+
+            document.getElementById('totalSales').innerText = `${totalSalesAmount.toFixed(2)} ብር`;
+            document.getElementById('totalExpenses').innerText = `${totalExpensesAmount.toFixed(2)} ብር`;
+            document.getElementById('netProfit').innerText = `${netProfitAmount.toFixed(2)} ብር`;
+
+            const profitCard = document.getElementById('netProfit');
+            if(netProfitAmount < 0) {
+                profitCard.style.color = '#c0392b';
+            } else {
+                profitCard.style.color = '#27ae60';
+            }
+
+            document.getElementById('description').value = '';
+            document.getElementById('amount').value = '';
+        });
+    </script>
+</body>
+</html>
